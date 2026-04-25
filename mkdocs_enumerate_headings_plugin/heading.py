@@ -16,8 +16,7 @@ class Heading:
         """
         Translates h1-h6 strings to integer
         """
-        assert self.heading.name in ["h1", "h2", "h3", "h4", "h5", "h6"]
-        return int(self.heading.name[1])
+        pass
 
     @property
     def anchorlink(self) -> str:
@@ -29,28 +28,19 @@ class Heading:
         Returns:
             str: anchorlink
         """
-        if self.heading.get("id"):
-            return "#" + self.heading.get("id")
-        else:
-            return None
+        pass
 
     def set_section_number(self, section_number: int, depth: int):
-        self.section_numbering[depth - 1] = section_number
+        pass
 
     def get_section_number(self, depth: int):
-        return self.section_numbering[depth - 1]
+        pass
 
     def set_chapter(self, chapter):
         # Chapter is the h1 section number.
         # Note that chapter numbers should always start at either 0 or 1
         # And then increment.
-        line_chapter = self.section_numbering[0]
-        if line_chapter == 0:
-            new_chapter = chapter
-        else:
-            new_chapter = line_chapter - 1 + chapter
-
-        self.section_numbering[0] = new_chapter
+        pass
 
     def section_number_string(self, start_level: int = 1):
         """
@@ -67,48 +57,7 @@ class Heading:
             # Subheading
             [2, 1, 0, 0, 0, 0]
         """
-        if self.section_numbering == [0, 0, 0, 0, 0, 0]:
-            raise AssertionError(
-                "[enumerate-heading-plugin] Heading '%s' has not been assigned any section numbering"
-                % self.heading.string
-            )
-
-        if start_level < 1 or start_level > 6:
-            raise ValueError("start_level must be between 1 and 6")
-
-        numbers = list(self.section_numbering[start_level - 1 :])
-
-        # Remove any trailing zeros (copy only — never mutate section_numbering)
-        while numbers and numbers[-1] == 0:
-            numbers.pop()
-
-        if not numbers:
-            raise AssertionError(
-                "[enumerate-heading-plugin] Heading '%s' has not been assigned any section numbering"
-                % self.heading.string
-            )
-
-        # Join to string
-        heading_string = [str(x) for x in numbers]
-        heading_string = ".".join(heading_string)
-
-        # Add a trailing dot to level 1 headings
-        # For example "1" should be "1."
-        if "." not in heading_string:
-            heading_string += "."
-
-        return heading_string
+        pass
 
     def enumerate(self, add_span_element=False, start_level: int = 1):
-        section_string = self.section_number_string(start_level=start_level)
-        self.heading.insert(0, " ")
-
-        # Note we add both enumerate-headings-plugin and enumerate-heading-plugin
-        # This is for backward compatibility
-        # https://github.com/timvink/mkdocs-enumerate-headings-plugin/issues/24
-        if add_span_element:
-            span = self.soup.new_tag("span", **{"class": "enumerate-headings-plugin enumerate-heading-plugin"})
-            span.string = section_string
-            self.heading.insert(0, span)
-        else:
-            self.heading.insert(0, section_string)
+        pass
